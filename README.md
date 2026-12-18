@@ -46,6 +46,7 @@ express-ts-starter/
 │   │       └── health.service.ts
 │   │
 │   ├── middlewares/
+│   │   └── not-found.middleware.ts
 │   │
 │   ├── routes/
 │   │   └── index.ts
@@ -94,6 +95,23 @@ El archivo `src/routes/index.ts` centraliza el registro de las rutas de los mód
 `src/app.ts` monta el router principal bajo el prefijo `/api`.
 
 Esto permite mantener las rutas organizadas por funcionalidad sin perder un punto central de configuración.
+
+### Manejo de rutas inexistentes
+
+El middleware `not-found.middleware.ts` captura las solicitudes que no coinciden con ninguna ruta registrada.
+
+Devuelve una respuesta JSON con código HTTP `404 Not Found`.
+
+Ejemplo:
+
+```json
+{
+  "status": "error",
+  "message": "Route GET /api/unknown not found"
+}
+```
+
+Este middleware debe registrarse después de las rutas en `app.ts`.
 
 ## Desarrollo
 
