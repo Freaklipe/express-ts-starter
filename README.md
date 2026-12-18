@@ -17,7 +17,7 @@ Template inicial para desarrollar APIs REST utilizando **Node.js, TypeScript y E
 ## Instalación
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Freaklipe/express-ts-starter.git
 cd express-ts-starter
 npm install
 ```
