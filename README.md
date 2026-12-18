@@ -1,13 +1,13 @@
 # Express TS Starter
 
-Template base para desarrollar APIs REST utilizando **Node.js, TypeScript y Express 5**.
+Template inicial para desarrollar APIs REST utilizando **Node.js, TypeScript y Express 5**, con una arquitectura modular preparada para crecer.
 
 ## Tecnologías
 
-- **Node.js** – Runtime de JavaScript.
-- **TypeScript** – Tipado estático.
-- **Express 5** – Framework para aplicaciones web y APIs.
-- **tsx** – Ejecución de TypeScript durante el desarrollo.
+- Node.js
+- TypeScript
+- Express 5
+- tsx
 
 ## Requisitos
 
@@ -16,21 +16,9 @@ Template base para desarrollar APIs REST utilizando **Node.js, TypeScript y Expr
 
 ## Instalación
 
-Clonar el repositorio:
-
 ```bash
 git clone <repository-url>
-```
-
-Ingresar al directorio:
-
-```bash
 cd express-ts-starter
-```
-
-Instalar dependencias:
-
-```bash
 npm install
 ```
 
@@ -38,9 +26,9 @@ npm install
 
 | Comando | Descripción |
 |---|---|
-| `npm run dev` | Inicia el servidor en modo desarrollo con reinicio automático. |
-| `npm run check` | Comprueba errores de TypeScript sin generar archivos. |
-| `npm run build` | Compila TypeScript a JavaScript. |
+| `npm run dev` | Inicia el servidor en desarrollo con recarga automática. |
+| `npm run check` | Comprueba los tipos de TypeScript sin generar archivos. |
+| `npm run build` | Compila TypeScript en el directorio `dist`. |
 | `npm start` | Ejecuta la aplicación compilada. |
 
 ## Estructura del proyecto
@@ -52,6 +40,10 @@ express-ts-starter/
 │   ├── config/
 │   │
 │   ├── modules/
+│   │   └── health/
+│   │       ├── health.routes.ts
+│   │       ├── health.controller.ts
+│   │       └── health.service.ts
 │   │
 │   ├── middlewares/
 │   │
@@ -68,51 +60,56 @@ express-ts-starter/
 │   └── server.ts
 │
 ├── tests/
-│
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
 └── tsconfig.json
 ```
 
-### Organización
+### Organización de carpetas
 
-- `config/`: configuraciones generales de la aplicación.
-- `modules/`: funcionalidades organizadas por módulos.
-- `middlewares/`: middlewares de Express.
-- `routes/`: registro y agrupación de rutas.
-- `shared/errors/`: clases y utilidades para manejo de errores.
-- `shared/utils/`: funciones auxiliares reutilizables.
-- `types/`: tipos e interfaces compartidos.
-- `tests/`: pruebas unitarias y de integración.
-- `app.ts`: configuración de Express y registro de middlewares y rutas.
-- `server.ts`: inicialización del servidor HTTP.
+- **config/**: configuración general de la aplicación y variables de entorno.
+- **modules/**: funcionalidades organizadas por módulos. Cada módulo puede contener sus propias rutas, controladores y servicios.
+- **middlewares/**: middlewares globales de Express.
+- **routes/**: punto centralizado para registrar las rutas de los diferentes módulos.
+- **shared/errors/**: manejo de errores y utilidades relacionadas.
+- **shared/utils/**: funciones auxiliares reutilizables.
+- **types/**: tipos e interfaces compartidos.
+- **tests/**: pruebas del proyecto.
+
+### Arquitectura modular
+
+Cada módulo administra su propia funcionalidad y separa las responsabilidades:
+
+- **Routes:** define los endpoints y conecta las rutas con sus controladores.
+- **Controller:** gestiona las solicitudes HTTP y construye las respuestas.
+- **Service:** contiene la lógica de negocio.
+
+Las capas adicionales, como repositories, schemas o models, se incorporarán cuando sean necesarias.
+
+### Registro de rutas
+
+El archivo `src/routes/index.ts` centraliza el registro de las rutas de los módulos.
+
+`src/app.ts` monta el router principal bajo el prefijo `/api`.
+
+Esto permite mantener las rutas organizadas por funcionalidad sin perder un punto central de configuración.
 
 ## Desarrollo
 
-Iniciar el servidor:
+Para iniciar el servidor en modo desarrollo:
 
 ```bash
 npm run dev
 ```
 
-Por defecto, el servidor utiliza el puerto `3000`. Se puede modificar mediante la variable de entorno `PORT`.
+## Compilación y producción
 
-## API
+Comprobar los tipos:
 
-### Health / Inicio
-
-**GET /**
-
-Respuesta:
-
-```json
-{
-  "message": "Express TS Starter API"
-}
+```bash
+npm run check
 ```
-
-## Producción
 
 Compilar el proyecto:
 
@@ -120,13 +117,34 @@ Compilar el proyecto:
 npm run build
 ```
 
-Iniciar la aplicación:
+Ejecutar la aplicación compilada:
 
 ```bash
 npm start
 ```
 
-La compilación genera los archivos JavaScript dentro de `dist/`.
+## Endpoints disponibles
+
+### Health Check
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | `/api/health` | Comprueba que la aplicación está respondiendo. |
+
+Respuesta:
+
+```json
+{
+  "status": "ok",
+  "timestamp": "2026-12-18T12:00:00.000Z"
+}
+```
+
+El timestamp corresponde a la fecha y hora de la solicitud en formato ISO 8601.
+
+---
+
+**Express TS Starter** — Base reutilizable para construir APIs con Node.js, TypeScript y Express.
 
 ## Licencia
 

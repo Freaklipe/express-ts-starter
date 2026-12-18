@@ -7,6 +7,6 @@ const app = express();
 app.use(express.json());
 
 // Rutas
-app.use('/x', router);
+app.use('/api', router);
 
 export default app;
